@@ -16,7 +16,7 @@ store = {}
 
 def get_session_history(session_id : str) -> BaseChatMessageHistory:
     if session_id not in store:
-        store[session_id] = InMemoryChatMessageHistory()
+        store[session_id] = InMemoryChatMessageHistory() #It is stored in RAM. It disappears when the program closes.
     return store[session_id]
 
 
@@ -42,6 +42,7 @@ if __name__ == '__main__':
             config=config
         ):
             print(chunk.content, end= '')
+            
 
 # If you don't want to use the streaming feature, please remove the next comment line.
 # if __name__ == '__main__':
